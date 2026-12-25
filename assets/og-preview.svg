@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="0" y1="0" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <circle cx="980" cy="140" r="240" fill="#10b981" fill-opacity="0.08"/>
+  <circle cx="160" cy="540" r="220" fill="#0ea5e9" fill-opacity="0.06"/>
+
+  <!-- Left brand copy -->
+  <g transform="translate(88, 125)">
+    <rect width="84" height="84" rx="22" fill="url(#badgeGrad)"/>
+    <path d="M42 20c-12.15 0-22 9.402-22 21 0 4.149 1.27 8.013 3.46 11.266L20.5 63.5l11.928-3.052A22.87 22.87 0 0 0 42 62c12.15 0 22-9.402 22-21s-9.85-21-22-21Z" fill="#fff"/>
+    <path d="M36.8 33.2c0-.85.94-1.38 1.67-.93l12.37 7.35a1.08 1.08 0 0 1 0 1.86L38.47 48.83a1.08 1.08 0 0 1-1.67-.93V33.2Z" fill="#059669"/>
+
+    <text x="0" y="148" fill="#ffffff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">Xerra Studio</text>
+    <text x="0" y="198" fill="#94a3b8" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="25" font-weight="500">
+      <tspan x="0" dy="0">Simulador lliure de xats i grups animats</tspan>
+      <tspan x="0" dy="34">per a Reels, TikTok i vídeos</tspan>
+    </text>
+
+    <g transform="translate(0, 276)">
+      <rect width="224" height="44" rx="22" fill="#065f46" fill-opacity="0.7" stroke="#10b981" stroke-opacity="0.45"/>
+      <text x="112" y="28" text-anchor="middle" fill="#6ee7b7" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">9:16 &amp; Chroma Key</text>
+
+      <rect x="240" width="232" height="44" rx="22" fill="#1e293b" stroke="#334155"/>
+      <text x="356" y="28" text-anchor="middle" fill="#e2e8f0" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Notes de veu &amp; PNG</text>
+
+      <rect x="488" width="156" height="44" rx="22" fill="#1e293b" stroke="#334155"/>
+      <text x="566" y="28" text-anchor="middle" fill="#e2e8f0" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">CA / ES / EN</text>
+    </g>
+  </g>
+
+  <!-- Right phone mockup -->
+  <g transform="translate(800, 65)">
+    <rect width="300" height="500" rx="38" fill="#1e293b" stroke="#334155" stroke-width="6"/>
+    <rect x="10" y="10" width="280" height="480" rx="30" fill="#efeae2"/>
+    <path d="M10 40a30 30 0 0 1 30-30h220a30 30 0 0 1 30 30v48H10V40Z" fill="#075e54"/>
+    <circle cx="46" cy="56" r="16" fill="#ffffff" fill-opacity="0.22"/>
+    <text x="72" y="54" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Mares i Pares 3r B</text>
+    <text x="72" y="72" fill="#a7f3d0" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="500">Marta està escrivint...</text>
+
+    <!-- Incoming bubble -->
+    <rect x="24" y="110" width="210" height="68" rx="12" fill="#ffffff"/>
+    <text x="36" y="130" fill="#e542a3" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700">Marta</text>
+    <text x="36" y="149" fill="#111b21" font-family="Inter, system-ui, sans-serif" font-size="12.5">Hola! Fem el regal de</text>
+    <text x="36" y="165" fill="#111b21" font-family="Inter, system-ui, sans-serif" font-size="12.5">fi de curs?</text>
+
+    <!-- Audio bubble -->
+    <rect x="24" y="192" width="216" height="58" rx="12" fill="#ffffff"/>
+    <text x="36" y="210" fill="#7c3aed" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700">Elena</text>
+    <circle cx="46" cy="230" r="10" fill="#53bdeb" fill-opacity="0.2"/>
+    <path d="M43 225l8 5-8 5v-10Z" fill="#54656f"/>
+    <rect x="64" y="226" width="120" height="6" rx="3" fill="#c5cfd6"/>
+    <rect x="64" y="226" width="68" height="6" rx="3" fill="#53bdeb"/>
+
+    <!-- Outgoing bubble -->
+    <rect x="66" y="266" width="210" height="58" rx="12" fill="#d9fdd3"/>
+    <text x="78" y="290" fill="#111b21" font-family="Inter, system-ui, sans-serif" font-size="12.5">Em sembla genial! 🙌</text>
+    <text x="78" y="308" fill="#111b21" font-family="Inter, system-ui, sans-serif" font-size="12.5">Obro un Bizum ara</text>
+
+    <!-- Reaction pill -->
+    <rect x="194" y="316" width="54" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="221" y="332" text-anchor="middle" fill="#111b21" font-family="Inter, system-ui, 'Noto Color Emoji', sans-serif" font-size="12" font-weight="600">😂 3</text>
+
+    <!-- Bottom bar -->
+    <rect x="10" y="440" width="280" height="50" fill="#f0f2f5"/>
+    <rect x="20" y="449" width="216" height="32" rx="16" fill="#ffffff"/>
+    <circle cx="262" cy="465" r="16" fill="#00a884"/>
+  </g>
+</svg>

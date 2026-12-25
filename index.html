@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xerra Studio — Simulador per a Vídeos</title>
+  <meta name="description" content="Xerra Studio: simulador interactivo y libre de chats y grupos animados para crear vídeos, Reels, TikToks y capturas PNG directamente en el navegador, sin servidor." />
+  <meta name="theme-color" content="#075e54" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta property="og:title" content="Xerra Studio" />
+  <meta property="og:description" content="Crea guiones animados de chats y grupos listos para grabar en 9:16, Chroma Key o modo oscuro. Software libre directamente en tu navegador." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://marstwan.github.io/Xerra-Studio/" />
+  <meta property="og:image" content="https://marstwan.github.io/Xerra-Studio/assets/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="studio-body" data-mobile-view="editor">
+
+  <!-- Toast region (popover="manual" toasts appended here) -->
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notificacions"></div>
+  <p class="sr-only">Anuncis de l'aplicació</p>
+  <div id="aria-live-fallback" class="sr-only" aria-live="polite"></div>
+
+  <!-- Mobile view switcher (< 1024px) -->
+  <nav id="mobile-view-bar" class="mobile-view-bar" aria-label="Canviar vista">
+    <button type="button" id="mobile-btn-editor" class="mobile-view-btn is-active" data-i18n="mobile.editor">Editor</button>
+    <button type="button" id="mobile-btn-preview" class="mobile-view-btn" data-i18n="mobile.preview">Vista prèvia</button>
+  </nav>
+
+  <!-- Recording HUD (compact studio dock) -->
+  <div id="recording-hud" class="recording-hud is-hidden" role="toolbar" data-i18n-aria="rec.mode" aria-label="Controls d'enregistrament">
+    <span class="rec-indicator">
+      <span class="rec-dot"></span>
+    </span>
+
+    <button type="button" id="hud-btn-play" class="hud-icon-btn is-primary" data-i18n-title="rec.playPause" data-i18n-aria="rec.playPause" title="Play/Pausa">
+      <svg id="hud-icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="hud-icon-pause" class="is-hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+    <button type="button" id="hud-btn-reset" class="hud-icon-btn" data-i18n-title="playback.resetTitle" data-i18n-aria="rec.restart" title="Reiniciar (R)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+    </button>
+    <button type="button" id="hud-btn-prev" class="hud-icon-btn" data-i18n-title="playback.prevTitle" data-i18n-aria="playback.prevTitle" title="Anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7M19 19l-7-7 7-7"/></svg>
+    </button>
+    <button type="button" id="hud-btn-next" class="hud-icon-btn" data-i18n-title="playback.nextTitle" data-i18n-aria="playback.nextTitle" title="Següent">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+    </button>
+    <span id="rec-hud-progress" class="hud-progress-pill">0/0</span>
+
+    <span class="hud-divider" aria-hidden="true"></span>
+
+    <div class="hud-swatches" role="group" data-i18n-aria="settings.recBg" aria-label="Fons">
+      <button type="button" class="hud-swatch" data-rec-bg="dark" data-i18n-title="rec.bgDark" data-i18n-aria="rec.bgDark" title="Fons fosc"></button>
+      <button type="button" class="hud-swatch" data-rec-bg="light" data-i18n-title="rec.bgLight" data-i18n-aria="rec.bgLight" title="Fons clar"></button>
+      <button type="button" class="hud-swatch" data-rec-bg="chroma" data-i18n-title="rec.bgChroma" data-i18n-aria="rec.bgChroma" title="Chroma verd"></button>
+      <button type="button" class="hud-swatch" data-rec-bg="chroma-blue" data-i18n-title="rec.bgChromaBlue" data-i18n-aria="rec.bgChromaBlue" title="Chroma blau"></button>
+    </div>
+
+    <button type="button" id="hud-btn-bezel" class="hud-toggle-chip is-active" data-i18n="rec.bezel">Marc</button>
+
+    <button type="button" id="btn-exit-recording" class="btn btn-danger btn-chip" data-i18n="rec.exit">Sortir</button>
+  </div>
+
+  <!-- ==================== STUDIO SIDEBAR (LEFT) ==================== -->
+  <aside id="studio-sidebar" class="studio-sidebar">
+    <!-- Top studio header -->
+    <header class="studio-header">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M32 13C21.507 13 13 21.059 13 31c0 3.556 1.09 6.868 2.966 9.656L13.5 50.5l10.224-2.616A19.6 19.6 0 0 0 32 49c10.493 0 19-8.059 19-18s-8.507-18-19-18Z" fill="currentColor" fill-opacity="0.96"/>
+            <path d="M27.5 24.2c0-.73.8-1.18 1.43-.8l10.6 6.3a.93.93 0 0 1 0 1.6l-10.6 6.3a.93.93 0 0 1-1.43-.8V24.2Z" fill="#047857"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Xerra Studio</h1>
+          <p class="brand-subtitle" data-i18n="brand.subtitle">Simulador per a vídeos de xats</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Language selector -->
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn" data-lang="ca">CA</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Secondary action toolbar -->
+    <div class="studio-toolbar">
+      <div class="toolbar-group">
+        <button type="button" id="btn-undo" class="btn btn-icon-sm" disabled data-i18n-title="toolbar.undo" data-i18n-aria="toolbar.undo" title="Desfer (Ctrl/Cmd+Z)" aria-label="Desfer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 9h10.5a5.5 5.5 0 015.5 5.5v0a5.5 5.5 0 01-5.5 5.5H11"/></svg>
+        </button>
+        <button type="button" id="btn-redo" class="btn btn-icon-sm" disabled data-i18n-title="toolbar.redo" data-i18n-aria="toolbar.redo" title="Refer (Ctrl/Cmd+Shift+Z)" aria-label="Refer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 14l5-5-5-5"/><path stroke-linecap="round" stroke-linejoin="round" d="M20 9H9.5A5.5 5.5 0 004 14.5v0A5.5 5.5 0 009.5 20H13"/></svg>
+        </button>
+        <button type="button" id="btn-open-templates" class="btn btn-secondary btn-xs" command="show-modal" commandfor="dialog-templates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span data-i18n="toolbar.templates">Plantilles</span>
+        </button>
+        <button type="button" id="btn-open-help" class="btn btn-secondary btn-xs" command="show-modal" commandfor="dialog-help" title="Ajuda i dreceres">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9.5 9.5a2.5 2.5 0 014.8.8c0 1.6-2.3 2-2.3 3.4M12 17h.01"/></svg>
+          <span data-i18n="toolbar.help">Ajuda</span>
+        </button>
+      </div>
+
+      <div class="toolbar-group">
+        <button type="button" id="btn-export-json" class="btn btn-secondary btn-xs" data-i18n-title="toolbar.exportTitle" title="Desar projecte (JSON)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+          <span data-i18n="toolbar.export">Exportar</span>
+        </button>
+        <label class="btn btn-secondary btn-xs file-label" data-i18n-title="toolbar.importTitle" title="Carregar projecte (JSON)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12"/></svg>
+          <span data-i18n="toolbar.import">Importar</span>
+          <input type="file" id="import-json-input" accept=".json,application/json" class="sr-only" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Navigation tabs -->
+    <div class="studio-tabs" role="tablist" data-i18n-aria="tabs.ariaLabel" aria-label="Seccions de l'editor">
+      <button type="button" role="tab" id="tab-btn-script" aria-selected="true" aria-controls="tab-script" class="studio-tab is-active">
+        <span data-i18n="tabs.script">Guió</span> (<span id="msg-count-badge">0</span>)
+      </button>
+      <button type="button" role="tab" id="tab-btn-participants" aria-selected="false" aria-controls="tab-participants" class="studio-tab">
+        <span data-i18n="tabs.participants">Participants</span> (<span id="part-count-badge">0</span>)
+      </button>
+      <button type="button" role="tab" id="tab-btn-settings" aria-selected="false" aria-controls="tab-settings" class="studio-tab">
+        <span data-i18n="tabs.settings">Ajustos</span>
+      </button>
+    </div>
+
+    <!-- Tab panels -->
+    <div class="studio-content wa-scroll">
+
+      <!-- ===== TAB 1: SCRIPT ===== -->
+      <section id="tab-script" role="tabpanel" aria-labelledby="tab-btn-script" class="tab-panel">
+        <div class="segmented-control">
+          <button type="button" id="mode-visual-btn" class="segmented-btn is-active" data-i18n="script.visualMode">Editor Visual</button>
+          <button type="button" id="mode-text-btn" class="segmented-btn" data-i18n="script.textMode">Guió Ràpid (Text)</button>
+        </div>
+
+        <!-- Visual mode -->
+        <div id="script-visual-container" class="script-visual-container">
+          <div class="quick-add-bar">
+            <button type="button" class="btn btn-quick-add" data-add-type="text">+ <span data-i18n="msg.typeText">Text</span></button>
+            <button type="button" class="btn btn-quick-add" data-add-type="audio">+ <span data-i18n="msg.typeAudio">Àudio</span></button>
+            <button type="button" class="btn btn-quick-add" data-add-type="image">+ <span data-i18n="msg.typeImage">Imatge</span></button>
+            <button type="button" class="btn btn-quick-add" data-add-type="system">+ <span data-i18n="msg.typeSystem">Sistema</span></button>
+          </div>
+
+          <div id="messages-list" class="messages-list"></div>
+        </div>
+
+        <!-- Quick Text mode -->
+        <div id="script-text-container" class="script-text-container is-hidden">
+          <div class="syntax-card">
+            <p class="syntax-title" data-i18n="script.syntaxTitle">Format ràpid (una línia = un missatge):</p>
+            <p><code>Marta: Hola! *negreta* _cursiva_ | 1.5s</code></p>
+            <p><code>Carles [respon a Marta]: Genial! [reacció 😂❤️] | 1s</code></p>
+            <p><code>Javi: [àudio 12s] | 1.5s</code></p>
+            <p><code>Laura: [imatge] Mira això! | 1.2s</code></p>
+            <p><code>[sistema] Avui | 0.4s</code></p>
+          </div>
+          <label for="bulk-script-textarea" class="sr-only" data-i18n="script.textMode">Guió Ràpid</label>
+          <textarea id="bulk-script-textarea" rows="16" class="bulk-textarea" data-i18n-placeholder="script.bulkPlaceholder" placeholder="Enganxa aquí el teu guió..."></textarea>
+          <div class="btn-row">
+            <button type="button" id="btn-apply-bulk" class="btn btn-primary btn-flex" data-i18n="script.applyBulk">Aplicar guió i actualitzar vista</button>
+            <button type="button" id="btn-sync-bulk" class="btn btn-secondary" data-i18n="script.reloadBulk">Recarregar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 2: PARTICIPANTS ===== -->
+      <section id="tab-participants" role="tabpanel" aria-labelledby="tab-btn-participants" class="tab-panel is-hidden">
+        <p class="help-note" data-i18n="participants.hint">Configura els noms, colors i avatars. Marca "Jo" en qui aparegui a la dreta (bombolla verda).</p>
+        <div id="participants-list" class="participants-list"></div>
+        <button type="button" id="btn-add-participant" class="btn btn-dashed" data-i18n="participants.add">Afegir participant</button>
+      </section>
+
+      <!-- ===== TAB 3: SETTINGS ===== -->
+      <section id="tab-settings" role="tabpanel" aria-labelledby="tab-btn-settings" class="tab-panel is-hidden">
+
+        <div class="settings-card">
+          <h2 class="settings-heading" data-i18n="settings.chatInfo">Dades del xat</h2>
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="setting-chat-type" data-i18n="settings.chatType">Tipus de xat</label>
+              <select id="setting-chat-type" class="field-input">
+                <option value="group" data-i18n="settings.chatGroup">Grup</option>
+                <option value="direct" data-i18n="settings.chatDirect">Individual (1-a-1)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="setting-group-name" data-i18n="settings.groupName">Nom del grup / contacte</label>
+              <input type="text" id="setting-group-name" class="field-input" />
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="setting-group-avatar" data-i18n="settings.avatarEmoji">Avatar (Emoji o text)</label>
+              <div class="avatar-input-row">
+                <input type="text" id="setting-group-avatar" class="field-input" />
+                <label class="btn btn-secondary btn-xs file-label" title="Pujar foto d'avatar">
+                  <span data-i18n="settings.photo">Foto</span>
+                  <input type="file" id="setting-group-avatar-file" accept="image/*" class="sr-only" />
+                </label>
+                <button type="button" id="btn-clear-group-avatar" class="btn btn-secondary btn-xs is-hidden" title="Treure foto">✕</button>
+              </div>
+            </div>
+            <div class="field-group" id="direct-status-group">
+              <label class="field-label" for="setting-direct-status" data-i18n="settings.directStatus">Estat (xat 1-a-1)</label>
+              <input type="text" id="setting-direct-status" class="field-input" placeholder="en línia" />
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="setting-start-time" data-i18n="settings.startTime">Hora inicial</label>
+              <input type="time" id="setting-start-time" class="field-input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="setting-battery" data-i18n="settings.battery">Bateria (%)</label>
+              <input type="number" id="setting-battery" min="5" max="100" step="5" class="field-input" />
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h2 class="settings-heading" data-i18n="settings.appearance">Aparença del mòbil</h2>
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="setting-theme" data-i18n="settings.theme">Tema del xat</label>
+              <select id="setting-theme" class="field-input">
+                <option value="light" data-i18n="settings.themeLight">Mode Clar</option>
+                <option value="dark" data-i18n="settings.themeDark">Mode Fosc</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="setting-device" data-i18n="settings.device">Estil de dispositiu</label>
+              <select id="setting-device" class="field-input">
+                <option value="android">Android</option>
+                <option value="ios">iPhone (iOS)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="setting-wallpaper" data-i18n="settings.wallpaper">Fons de xat</label>
+              <select id="setting-wallpaper" class="field-input">
+                <option value="doodle" data-i18n="settings.wallDoodle">Patró clàssic</option>
+                <option value="dots" data-i18n="settings.wallDots">Punts subtils</option>
+                <option value="solid" data-i18n="settings.wallSolid">Llís</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="setting-aspect" data-i18n="settings.aspect">Format de pantalla</label>
+              <select id="setting-aspect" class="field-input">
+                <option value="9-16" data-i18n="settings.aspect916">Vertical 9:16 (Reels/TikTok)</option>
+                <option value="wide" data-i18n="settings.aspectWide">Ample (Lectura còmoda)</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span data-i18n="settings.showBezel">Mostrar marc del telèfon</span>
+            <input type="checkbox" id="setting-bezel" />
+          </label>
+        </div>
+
+        <div class="settings-card">
+          <h2 class="settings-heading" data-i18n="settings.recording">Reproducció i Enregistrament</h2>
+          <div class="field-group">
+            <label class="field-label" for="setting-rec-bg" data-i18n="settings.recBg">Fons en Mode Enregistrament</label>
+            <select id="setting-rec-bg" class="field-input">
+              <option value="dark" data-i18n="settings.recDark">Neutre Fosc (#0f172a)</option>
+              <option value="light" data-i18n="settings.recLight">Neutre Clar (#f1f5f9)</option>
+              <option value="chroma" data-i18n="settings.recChroma">Chroma Key Verd (#00b140)</option>
+              <option value="chroma-blue" data-i18n="settings.recChromaBlue">Chroma Key Blau (#0047bb)</option>
+            </select>
+          </div>
+
+          <label class="toggle-row">
+            <span data-i18n="settings.countdown">Compte enrere 3-2-1 en gravar</span>
+            <input type="checkbox" id="setting-countdown" />
+          </label>
+          <label class="toggle-row">
+            <span data-i18n="settings.typingBubble">Bombolla animada "escrivint..." al xat</span>
+            <input type="checkbox" id="setting-typing-bubble" />
+          </label>
+          <label class="toggle-row">
+            <span data-i18n="settings.sound">So de notificació (Pop subtil)</span>
+            <input type="checkbox" id="setting-sound" />
+          </label>
+          <label class="toggle-row">
+            <span data-i18n="settings.autoPlayAudio">Reproduir àudios automàticament</span>
+            <input type="checkbox" id="setting-autoplay-audio" />
+          </label>
+        </div>
+
+        <div class="settings-card settings-footer-card">
+          <div class="autosave-row">
+            <span id="autosave-status" class="autosave-status" data-i18n="settings.autosaveReady">Desat automàtic activat</span>
+            <button type="button" id="btn-open-reset" class="btn btn-danger-outline btn-xs" command="show-modal" commandfor="dialog-reset" data-i18n="settings.resetProject">Reiniciar projecte</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </aside>
+
+  <!-- ==================== STAGE & PREVIEW (RIGHT) ==================== -->
+  <main id="stage-container" class="stage-container">
+
+    <!-- Top playback & export bar -->
+    <div id="top-controls-bar" class="top-controls-bar">
+      <div class="controls-left">
+        <button type="button" id="btn-play-pause" class="btn btn-primary">
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" class="is-hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          <span id="play-btn-label" data-i18n="playback.play">Reproduir</span>
+        </button>
+
+        <button type="button" id="btn-reset" class="btn btn-icon" data-i18n-title="playback.resetTitle" data-i18n-aria="rec.restart" title="Reiniciar (R)" aria-label="Reiniciar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+
+        <button type="button" id="btn-step-prev" class="btn btn-icon" data-i18n-title="playback.prevTitle" data-i18n-aria="playback.prevTitle" title="Missatge anterior (←)" aria-label="Missatge anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7M19 19l-7-7 7-7"/></svg>
+        </button>
+
+        <button type="button" id="btn-step-next" class="btn btn-icon" data-i18n-title="playback.nextTitle" data-i18n-aria="playback.nextTitle" title="Següent missatge (→)" aria-label="Següent missatge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Scrubber & timer -->
+      <div class="controls-center">
+        <div class="time-pill">
+          <span id="time-elapsed" class="time-elapsed">0:00</span>
+          <span class="time-sep">/</span>
+          <span id="time-total">0:00</span>
+        </div>
+        <input type="range" id="timeline-scrubber" class="timeline-scrubber" min="0" max="10" value="10" step="1" data-i18n-aria="playback.scrubberAria" aria-label="Progrés del guió" />
+        <span id="msg-progress-label" class="msg-progress-label">0/0</span>
+      </div>
+
+      <div class="controls-right">
+        <select id="speed-select" class="speed-select" data-i18n-aria="playback.speedAria" aria-label="Velocitat de reproducció">
+          <option value="0.5">0.5x</option>
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2x</option>
+        </select>
+
+        <button type="button" id="btn-screenshot" class="btn btn-secondary btn-xs" data-i18n-title="playback.pngTitle" title="Descarregar captura PNG">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>PNG</span>
+        </button>
+
+        <button type="button" id="btn-share-link" class="btn btn-secondary btn-xs" data-i18n-title="playback.shareTitle" title="Copiar enllaç compartible">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          <span data-i18n="playback.share">Compartir</span>
+        </button>
+
+        <button type="button" id="btn-enter-recording" class="btn btn-danger" data-i18n-title="playback.recordTitle" title="Mode Enregistrament (F)">
+          <span class="rec-btn-dot"></span>
+          <span data-i18n="playback.recordMode">Enregistrar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Phone simulator frame -->
+    <div id="phone-frame" class="phone-frame phone-frame-9-16 wa-theme-light device-android">
+
+      <!-- 3-2-1 Countdown overlay -->
+      <div id="countdown-overlay" class="countdown-overlay is-hidden" aria-live="assertive">
+        <div class="countdown-ring">
+          <span id="countdown-number" class="countdown-number">3</span>
+        </div>
+      </div>
+
+      <!-- Mobile status bar -->
+      <div class="phone-status-bar">
+        <span id="phone-status-time" class="status-time">18:30</span>
+        <div class="ios-dynamic-island" aria-hidden="true"></div>
+        <div class="status-icons" aria-hidden="true">
+          <svg class="status-svg" fill="currentColor" viewBox="0 0 24 24"><path d="M2 22h20V2L2 22z"/></svg>
+          <svg class="status-svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/></svg>
+          <div class="battery-shell">
+            <div id="phone-battery-fill" class="battery-fill" style="width: 85%"></div>
+          </div>
+          <span id="phone-battery-label" class="battery-label">85%</span>
+        </div>
+      </div>
+
+      <!-- Chat header -->
+      <header class="wa-header">
+        <svg class="wa-back-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+
+        <div id="wa-group-avatar" class="wa-group-avatar">🎒</div>
+
+        <div class="wa-header-info">
+          <h2 id="wa-group-name" class="wa-group-name">Mares i Pares 3r B 🎒</h2>
+          <p id="wa-group-subtitle" class="wa-group-subtitle">Marta, Carles, Laura, Javi, Elena, Sofia, Raül, Tu</p>
+        </div>
+
+        <div class="wa-header-actions" aria-hidden="true">
+          <svg class="wa-header-svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <svg class="wa-header-svg wa-call-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <svg class="wa-header-svg wa-menu-icon" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        </div>
+      </header>
+
+      <!-- Chat messages container -->
+      <section id="wa-chat-body" class="wa-chat-body wa-scroll wa-wallpaper-doodle" data-i18n-aria="phone.chatAria" aria-label="Vista prèvia del xat"></section>
+
+      <!-- Bottom input bar -->
+      <footer class="wa-footer">
+        <div class="wa-input-pill">
+          <svg class="wa-footer-svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="10" r=".8" fill="currentColor"/><circle cx="15" cy="10" r=".8" fill="currentColor"/></svg>
+          <span id="wa-input-placeholder" class="wa-input-placeholder" data-i18n="phone.messagePlaceholder">Missatge</span>
+          <svg class="wa-footer-svg wa-clip-svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+          <svg class="wa-footer-svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+        </div>
+        <div class="wa-mic-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ==================== NATIVE MODALS (<dialog>) ==================== -->
+
+  <!-- Templates modal -->
+  <dialog id="dialog-templates" class="studio-dialog" aria-labelledby="dialog-templates-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="dialog-templates-title" class="dialog-title" data-i18n="templates.title">Plantilles d'inici</h1>
+      <button type="button" class="btn btn-icon-sm" command="close" commandfor="dialog-templates" aria-label="Tancar">✕</button>
+    </div>
+    <p class="dialog-desc" data-i18n="templates.desc">Tria un guió preconfigurat per començar ràpidament. Pots editar-lo completament després.</p>
+    <div id="templates-grid" class="templates-grid"></div>
+    <form method="dialog" class="dialog-actions">
+      <button value="cancel" class="btn btn-secondary" autofocus data-i18n="common.close">Tancar</button>
+    </form>
+  </dialog>
+
+  <!-- Help & shortcuts modal -->
+  <dialog id="dialog-help" class="studio-dialog" aria-labelledby="dialog-help-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="dialog-help-title" class="dialog-title" data-i18n="help.title">Dreceres i Format</h1>
+      <button type="button" class="btn btn-icon-sm" command="close" commandfor="dialog-help" aria-label="Tancar">✕</button>
+    </div>
+    <div class="help-sections">
+      <div>
+        <h2 class="help-subtitle" data-i18n="help.shortcuts">Dreceres de teclat</h2>
+        <ul class="shortcut-list">
+          <li><kbd>Espai</kbd> <span data-i18n="help.scSpace">Reproduir / Pausar</span></li>
+          <li><kbd>R</kbd> <span data-i18n="help.scR">Reiniciar reproducció</span></li>
+          <li><kbd>→</kbd> / <kbd>←</kbd> <span data-i18n="help.scArrows">Missatge següent / anterior</span></li>
+          <li><kbd>F</kbd> <span data-i18n="help.scF">Entrar / Sortir Mode Enregistrament</span></li>
+          <li><kbd>Ctrl/⌘ + Z</kbd> <span data-i18n="help.scUndo">Desfer canvi</span></li>
+          <li><kbd>Esc</kbd> <span data-i18n="help.scEsc">Sortir del Mode Enregistrament</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="help-subtitle" data-i18n="help.formatting">Format de text</h2>
+        <ul class="shortcut-list">
+          <li><code>*negreta*</code> → <strong>negreta</strong></li>
+          <li><code>_cursiva_</code> → <em>cursiva</em></li>
+          <li><code>~ratllat~</code> → <del>ratllat</del></li>
+          <li><code>`monoespai`</code> → <code>monoespai</code></li>
+        </ul>
+      </div>
+    </div>
+    <p class="help-disclaimer" data-i18n="help.disclaimer">Xerra Studio és un projecte independent de programari lliure (MIT) per a contingut creatiu. No està afiliat ni avalat per cap plataforma de missatgeria.</p>
+    <form method="dialog" class="dialog-actions">
+      <button value="close" class="btn btn-primary" autofocus data-i18n="common.understood">Entès</button>
+    </form>
+  </dialog>
+
+  <!-- Reset confirmation modal -->
+  <dialog id="dialog-reset" class="studio-dialog studio-dialog-sm" aria-labelledby="dialog-reset-title">
+    <div class="dialog-header">
+      <h1 id="dialog-reset-title" class="dialog-title" data-i18n="reset.title">Reiniciar el projecte?</h1>
+    </div>
+    <p class="dialog-desc" data-i18n="reset.desc">Es perdran els canvis actuals no exportats i es carregarà la plantilla inicial. Aquesta acció es pot desfer amb Ctrl/Cmd+Z fins que recarreguis la pàgina.</p>
+    <form method="dialog" class="dialog-actions">
+      <button value="cancel" class="btn btn-secondary" autofocus data-i18n="common.cancel">Cancel·lar</button>
+      <button value="confirm" class="btn btn-danger" data-i18n="reset.confirm">Sí, reiniciar</button>
+    </form>
+  </dialog>
+
+  <script defer src="./js/i18n.js"></script>
+  <script defer src="./js/templates.js"></script>
+  <script defer src="./js/state.js"></script>
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/scriptParser.js"></script>
+  <script defer src="./js/chatRenderer.js"></script>
+  <script defer src="./js/canvasRenderer.js"></script>
+  <script defer src="./js/playback.js"></script>
+  <script defer src="./js/export.js"></script>
+  <script defer src="./js/ui.js"></script>
+  <script defer src="./js/main.js"></script>
+</body>
+</html>

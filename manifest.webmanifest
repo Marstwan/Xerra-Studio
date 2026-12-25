@@ -1,0 +1,17 @@
+{
+  "name": "Xerra Studio",
+  "short_name": "Xerra Studio",
+  "description": "Simulador interactivo y libre de chats y grupos animados para crear vídeos, Reels y TikToks.",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#075e54",
+  "background_color": "#020617",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
