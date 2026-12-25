@@ -9,8 +9,6 @@ Simulador interactivo y libre de chats y grupos animados pensado para crear víd
 
 **Demo en vivo:** [https://marstwan.github.io/Xerra-Studio/](https://marstwan.github.io/Xerra-Studio/)
 
-![Xerra Studio](./assets/og-preview.png)
-
 ## Características principales
 
 - **Inicio en blanco y plantillas**: Arranca por defecto con un proyecto en blanco o elige una plantilla de inicio (Proyecto en blanco, Madres y Padres 3º B, Cena del Viernes y Chat 1-a-1).

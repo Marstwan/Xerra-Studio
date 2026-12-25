@@ -9,8 +9,6 @@ Simulador interactiu i lliure de xats i grups animats pensat per crear vídeos, 
 
 **Demo en directe:** [https://marstwan.github.io/Xerra-Studio/](https://marstwan.github.io/Xerra-Studio/)
 
-![Xerra Studio](./assets/og-preview.png)
-
 ## Característiques principals
 
 - **Inici en blanc i plantilles**: Comença per defecte amb un projecte en blanc o carrega una plantilla d'inici (Projecte en blanc, Mares i Pares 3r B, Sopar de Divendres i Xat 1-a-1).

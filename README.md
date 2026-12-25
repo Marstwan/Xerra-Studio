@@ -9,8 +9,6 @@ Interactive, open-source simulator for animated chat and group conversations des
 
 **Live demo:** [https://marstwan.github.io/Xerra-Studio/](https://marstwan.github.io/Xerra-Studio/)
 
-![Xerra Studio](./assets/og-preview.png)
-
 ## Key Features
 
 - **Blank Start & Starter Templates**: Starts with a clean blank project by default, or jump in with built-in templates (Blank Project, School Parents Group, Friday Dinner, and Direct 1-on-1).
