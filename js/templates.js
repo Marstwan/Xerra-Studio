@@ -5,6 +5,39 @@
   const TEMPLATES_BY_LANG = {
     ca: [
       {
+        id: 'blank',
+        badge: 'Buit',
+        icon: '📄',
+        title: 'Projecte en blanc',
+        description: 'Comença des de zero amb un xat net i 2 participants base.',
+        data: {
+          settings: {
+            chatType: 'group',
+            groupName: 'Nou xat',
+            groupAvatar: '💬',
+            groupAvatarImg: '',
+            directStatus: 'en línia',
+            startTime: '18:30',
+            battery: 85,
+            theme: 'light',
+            device: 'android',
+            wallpaper: 'doodle',
+            aspect: '9-16',
+            showBezel: true,
+            recordingBg: 'dark',
+            countdown: false,
+            typingBubble: true,
+            sound: true,
+            autoPlayAudio: true
+          },
+          participants: [
+            { id: 'p1', name: 'Contacte', color: '#e542a3', isMe: false, avatarImg: '' },
+            { id: 'p2', name: 'Tu', color: '#059669', isMe: true, avatarImg: '' }
+          ],
+          messages: []
+        }
+      },
+      {
         id: 'parents',
         badge: 'Grup',
         icon: '🎒',
@@ -97,46 +130,6 @@
         }
       },
       {
-        id: 'startup',
-        badge: 'Grup',
-        icon: '🚀',
-        title: 'Llançament Producte',
-        description: "Conversa ràpida d'un equip de producte abans de sortir a producció.",
-        data: {
-          settings: {
-            chatType: 'group',
-            groupName: 'Sala de Llançament 🚀',
-            groupAvatar: '🚀',
-            groupAvatarImg: '',
-            directStatus: 'en línia',
-            startTime: '09:42',
-            battery: 94,
-            theme: 'dark',
-            device: 'ios',
-            wallpaper: 'dots',
-            aspect: '9-16',
-            showBezel: true,
-            recordingBg: 'dark',
-            countdown: false,
-            typingBubble: true,
-            sound: true,
-            autoPlayAudio: true
-          },
-          participants: [
-            { id: 'p1', name: 'Núria', color: '#a855f7', isMe: false, avatarImg: '' },
-            { id: 'p2', name: 'Pol', color: '#38bdf8', isMe: false, avatarImg: '' },
-            { id: 'p3', name: 'Tu', color: '#10b981', isMe: true, avatarImg: '' }
-          ],
-          messages: [
-            { id: 'm1', type: 'system', senderId: '', text: 'Avui', pause: 0.4, typing: 0, replyToId: '', audioDurationSec: 0, reactions: [], tickStatus: 'read', customTime: '' },
-            { id: 'm2', type: 'text', senderId: 'p1', text: 'Les proves en staging estan al *100% en verd*. Activem la nova versió?', pause: 0.9, typing: 1.4, replyToId: '', audioDurationSec: 0, reactions: ['🚀'], tickStatus: 'read', customTime: '' },
-            { id: 'm3', type: 'text', senderId: 'p2', text: 'Un segon — repasso primer la memòria cau del CDN.', pause: 0.9, typing: 1.3, replyToId: '', audioDurationSec: 0, reactions: [], tickStatus: 'read', customTime: '' },
-            { id: 'm4', type: 'audio', senderId: 'p2', text: '', pause: 0.7, typing: 1.4, replyToId: '', audioDurationSec: 4, reactions: ['🔥'], tickStatus: 'read', customTime: '' },
-            { id: 'm5', type: 'text', senderId: 'p3', text: 'Ja estem en PRODUCCIÓ! Les mètriques van perfectes 📈', pause: 1.0, typing: 1.3, replyToId: 'm2', audioDurationSec: 0, reactions: ['🎉', '👏'], tickStatus: 'read', customTime: '' }
-          ]
-        }
-      },
-      {
         id: 'direct',
         badge: '1-a-1',
         icon: '💬',
@@ -178,6 +171,39 @@
     ],
 
     es: [
+      {
+        id: 'blank',
+        badge: 'Vacío',
+        icon: '📄',
+        title: 'Proyecto en blanco',
+        description: 'Empieza desde cero con un chat limpio y 2 participantes base.',
+        data: {
+          settings: {
+            chatType: 'group',
+            groupName: 'Nuevo chat',
+            groupAvatar: '💬',
+            groupAvatarImg: '',
+            directStatus: 'en línea',
+            startTime: '18:30',
+            battery: 85,
+            theme: 'light',
+            device: 'android',
+            wallpaper: 'doodle',
+            aspect: '9-16',
+            showBezel: true,
+            recordingBg: 'dark',
+            countdown: false,
+            typingBubble: true,
+            sound: true,
+            autoPlayAudio: true
+          },
+          participants: [
+            { id: 'p1', name: 'Contacto', color: '#e542a3', isMe: false, avatarImg: '' },
+            { id: 'p2', name: 'Tú', color: '#059669', isMe: true, avatarImg: '' }
+          ],
+          messages: []
+        }
+      },
       {
         id: 'parents',
         badge: 'Grupo',
@@ -271,46 +297,6 @@
         }
       },
       {
-        id: 'startup',
-        badge: 'Grupo',
-        icon: '🚀',
-        title: 'Lanzamiento Producto',
-        description: 'Conversación rápida de un equipo antes de salir a producción.',
-        data: {
-          settings: {
-            chatType: 'group',
-            groupName: 'Sala de Lanzamiento 🚀',
-            groupAvatar: '🚀',
-            groupAvatarImg: '',
-            directStatus: 'en línea',
-            startTime: '09:42',
-            battery: 94,
-            theme: 'dark',
-            device: 'ios',
-            wallpaper: 'dots',
-            aspect: '9-16',
-            showBezel: true,
-            recordingBg: 'dark',
-            countdown: false,
-            typingBubble: true,
-            sound: true,
-            autoPlayAudio: true
-          },
-          participants: [
-            { id: 'p1', name: 'Maya', color: '#a855f7', isMe: false, avatarImg: '' },
-            { id: 'p2', name: 'Álex', color: '#38bdf8', isMe: false, avatarImg: '' },
-            { id: 'p3', name: 'Tú', color: '#10b981', isMe: true, avatarImg: '' }
-          ],
-          messages: [
-            { id: 'm1', type: 'system', senderId: '', text: 'Hoy', pause: 0.4, typing: 0, replyToId: '', audioDurationSec: 0, reactions: [], tickStatus: 'read', customTime: '' },
-            { id: 'm2', type: 'text', senderId: 'p1', text: 'Las pruebas en staging están *100% en verde*. ¿Activamos la nueva versión?', pause: 0.9, typing: 1.4, replyToId: '', audioDurationSec: 0, reactions: ['🚀'], tickStatus: 'read', customTime: '' },
-            { id: 'm3', type: 'text', senderId: 'p2', text: 'Un segundo — reviso primero las cabeceras de caché del CDN.', pause: 0.9, typing: 1.3, replyToId: '', audioDurationSec: 0, reactions: [], tickStatus: 'read', customTime: '' },
-            { id: 'm4', type: 'audio', senderId: 'p2', text: '', pause: 0.7, typing: 1.4, replyToId: '', audioDurationSec: 4, reactions: ['🔥'], tickStatus: 'read', customTime: '' },
-            { id: 'm5', type: 'text', senderId: 'p3', text: '¡Ya estamos en PRODUCCIÓN! Las métricas pintan genial 📈', pause: 1.0, typing: 1.3, replyToId: 'm2', audioDurationSec: 0, reactions: ['🎉', '👏'], tickStatus: 'read', customTime: '' }
-          ]
-        }
-      },
-      {
         id: 'direct',
         badge: '1-a-1',
         icon: '💬',
@@ -352,6 +338,39 @@
     ],
 
     en: [
+      {
+        id: 'blank',
+        badge: 'Empty',
+        icon: '📄',
+        title: 'Blank Project',
+        description: 'Start from scratch with a clean chat and 2 starter participants.',
+        data: {
+          settings: {
+            chatType: 'group',
+            groupName: 'New chat',
+            groupAvatar: '💬',
+            groupAvatarImg: '',
+            directStatus: 'online',
+            startTime: '18:30',
+            battery: 85,
+            theme: 'light',
+            device: 'android',
+            wallpaper: 'doodle',
+            aspect: '9-16',
+            showBezel: true,
+            recordingBg: 'dark',
+            countdown: false,
+            typingBubble: true,
+            sound: true,
+            autoPlayAudio: true
+          },
+          participants: [
+            { id: 'p1', name: 'Contact', color: '#e542a3', isMe: false, avatarImg: '' },
+            { id: 'p2', name: 'You', color: '#059669', isMe: true, avatarImg: '' }
+          ],
+          messages: []
+        }
+      },
       {
         id: 'parents',
         badge: 'Group',
@@ -441,46 +460,6 @@
             { id: 'm4', type: 'audio', senderId: 'p3', text: '', pause: 0.7, typing: 1.6, replyToId: '', audioDurationSec: 4, reactions: [], tickStatus: 'read', customTime: '' },
             { id: 'm5', type: 'text', senderId: 'p4', text: 'Just called and they have a table at _9:30 PM_. Book for 4?', pause: 0.9, typing: 1.5, replyToId: 'm3', audioDurationSec: 0, reactions: ['🔥', '❤️'], tickStatus: 'read', customTime: '' },
             { id: 'm6', type: 'text', senderId: 'p1', text: 'Book it NOW before it disappears! 🙌', pause: 1.0, typing: 1.1, replyToId: 'm5', audioDurationSec: 0, reactions: [], tickStatus: 'read', customTime: '' }
-          ]
-        }
-      },
-      {
-        id: 'startup',
-        badge: 'Group',
-        icon: '🚀',
-        title: 'Product Launch',
-        description: 'Fast-paced product team launch thread with reactions and audio.',
-        data: {
-          settings: {
-            chatType: 'group',
-            groupName: 'Launch War Room 🚀',
-            groupAvatar: '🚀',
-            groupAvatarImg: '',
-            directStatus: 'online',
-            startTime: '09:42',
-            battery: 94,
-            theme: 'dark',
-            device: 'ios',
-            wallpaper: 'dots',
-            aspect: '9-16',
-            showBezel: true,
-            recordingBg: 'dark',
-            countdown: false,
-            typingBubble: true,
-            sound: true,
-            autoPlayAudio: true
-          },
-          participants: [
-            { id: 'p1', name: 'Maya', color: '#a855f7', isMe: false, avatarImg: '' },
-            { id: 'p2', name: 'Alex', color: '#38bdf8', isMe: false, avatarImg: '' },
-            { id: 'p3', name: 'You', color: '#10b981', isMe: true, avatarImg: '' }
-          ],
-          messages: [
-            { id: 'm1', type: 'system', senderId: '', text: 'Today', pause: 0.4, typing: 0, replyToId: '', audioDurationSec: 0, reactions: [], tickStatus: 'read', customTime: '' },
-            { id: 'm2', type: 'text', senderId: 'p1', text: 'Staging checks are *100% green*. Ready to flip the feature flag?', pause: 0.9, typing: 1.4, replyToId: '', audioDurationSec: 0, reactions: ['🚀'], tickStatus: 'read', customTime: '' },
-            { id: 'm3', type: 'text', senderId: 'p2', text: 'Hold on — double-checking the CDN cache headers first.', pause: 0.9, typing: 1.3, replyToId: '', audioDurationSec: 0, reactions: [], tickStatus: 'read', customTime: '' },
-            { id: 'm4', type: 'audio', senderId: 'p2', text: '', pause: 0.7, typing: 1.4, replyToId: '', audioDurationSec: 4, reactions: ['🔥'], tickStatus: 'read', customTime: '' },
-            { id: 'm5', type: 'text', senderId: 'p3', text: 'Flag is LIVE! Metrics look super clean 📈', pause: 1.0, typing: 1.3, replyToId: 'm2', audioDurationSec: 0, reactions: ['🎉', '👏'], tickStatus: 'read', customTime: '' }
           ]
         }
       },

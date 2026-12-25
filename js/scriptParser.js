@@ -4,33 +4,41 @@
 
   function serializeMessagesToQuickScript(targetState = WA.state.getState()) {
     const { getParticipant, parseAudioDurationToSec } = WA.state;
+    const lang = WA.i18n?.getLang?.() || 'ca';
+    const tags = lang === 'en'
+      ? { sys: 'system', reply: 'reply to', react: 'reaction', audio: 'audio', image: 'image' }
+      : (lang === 'es'
+        ? { sys: 'sistema', reply: 'responde a', react: 'reacción', audio: 'audio', image: 'imagen' }
+        : { sys: 'sistema', reply: 'respon a', react: 'reacció', audio: 'àudio', image: 'imatge' });
+    const fallbackName = WA.i18n?.t?.('participants.defaultName', { n: 1 }) || 'Participant';
+
     const lines = targetState.messages.map((m) => {
       const pauseTag = ` | ${m.pause}s`;
       if (m.type === 'system') {
-        return `[sistema] ${m.text}${pauseTag}`;
+        return `[${tags.sys}] ${m.text}${pauseTag}`;
       }
 
       const sender = getParticipant(m.senderId, targetState);
-      const name = sender ? sender.name : 'Participant';
+      const name = sender ? sender.name : fallbackName;
 
       let meta = '';
       if (m.replyToId) {
         const target = targetState.messages.find((x) => x.id === m.replyToId);
         const tSender = target ? getParticipant(target.senderId, targetState) : null;
-        if (tSender) meta += ` [respon a ${tSender.name}]`;
+        if (tSender) meta += ` [${tags.reply} ${tSender.name}]`;
       }
 
       const reactTag = Array.isArray(m.reactions) && m.reactions.length > 0
-        ? ` [reacció ${m.reactions.join('')}]`
+        ? ` [${tags.react} ${m.reactions.join('')}]`
         : '';
 
       if (m.type === 'audio') {
-        return `${name}${meta}: [àudio ${parseAudioDurationToSec(m.audioDurationSec)}s]${reactTag}${pauseTag}`;
+        return `${name}${meta}: [${tags.audio} ${parseAudioDurationToSec(m.audioDurationSec)}s]${reactTag}${pauseTag}`;
       }
 
       if (m.type === 'image') {
         const caption = m.text ? ` ${m.text}` : '';
-        return `${name}${meta}: [imatge]${caption}${reactTag}${pauseTag}`;
+        return `${name}${meta}: [${tags.image}]${caption}${reactTag}${pauseTag}`;
       }
 
       return `${name}${meta}: ${m.text}${reactTag}${pauseTag}`;
@@ -107,9 +115,13 @@
       let replyToId = '';
       let reactions = [];
 
-      const reactMatch = text.match(/\[(?:reacci[oó]|react(?:ion)?)\s+([^\]]+)\]/i);
+      const reactMatch = text.match(/\[(?:reacci[oó]n?|react(?:ion)?)\s+([^\]]+)\]/i);
       if (reactMatch) {
-        reactions = Array.from(reactMatch[1].trim()).filter((ch) => ch.trim() !== '').slice(0, 6);
+        const rawReact = reactMatch[1].trim();
+        const parts = typeof Intl !== 'undefined' && Intl.Segmenter
+          ? Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(rawReact), (s) => s.segment)
+          : Array.from(rawReact);
+        reactions = parts.filter((ch) => ch.trim() !== '').slice(0, 6);
         text = text.replace(reactMatch[0], '').trim();
       }
 
@@ -146,7 +158,7 @@
         const color = DEFAULT_COLORS[participants.length % DEFAULT_COLORS.length];
         participant = {
           id: `p_${baseStamp}_${idx}`,
-          name: header || `Participant ${participants.length + 1}`,
+          name: header || (WA.i18n?.t?.('participants.defaultName', { n: participants.length + 1 }) || `Participant ${participants.length + 1}`),
           color,
           isMe: ['tu', 'tú', 'jo', 'yo', 'you', 'me'].includes(header.toLowerCase()),
           avatarImg: ''

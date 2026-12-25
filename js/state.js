@@ -34,7 +34,7 @@
     return JSON.parse(JSON.stringify(obj));
   }
 
-  function createDefaultState(templateId = 'parents') {
+  function createDefaultState(templateId = 'blank') {
     const lang = WA.i18n?.getLang?.() || 'ca';
     const templates = WA.templates?.getTemplatesForLang?.(lang) || [];
     const tpl = templates.find((item) => item.id === templateId) || templates[0];
@@ -44,10 +44,10 @@
   function normalizeState(raw) {
     const baseSettings = {
       chatType: 'group',
-      groupName: 'Mares i Pares 3r B 🎒',
-      groupAvatar: '🎒',
+      groupName: 'Xerra Studio',
+      groupAvatar: '💬',
       groupAvatarImg: '',
-      directStatus: 'en línia',
+      directStatus: WA.i18n?.t?.('phone.onlineDefault') || 'online',
       startTime: '18:30',
       battery: 85,
       theme: 'light',
@@ -83,18 +83,21 @@
     mergedSettings.sound = mergedSettings.sound !== false;
     mergedSettings.autoPlayAudio = mergedSettings.autoPlayAudio !== false;
 
+    const fallbackParticipants = WA.templates?.getTemplatesForLang?.(WA.i18n?.getLang?.() || 'ca')?.[0]?.data?.participants;
     const participants = Array.isArray(raw?.participants) && raw.participants.length > 0
       ? raw.participants.map((p, i) => ({
           id: String(p.id || `p_${Date.now()}_${i}`),
-          name: String(p.name || `Participant ${i + 1}`),
+          name: String(p.name || WA.i18n?.t?.('participants.defaultName', { n: i + 1 }) || `Participant ${i + 1}`),
           color: sanitizeHexColor(p.color, DEFAULT_COLORS[i % DEFAULT_COLORS.length]),
           isMe: Boolean(p.isMe),
           avatarImg: sanitizeImageDataUrl(p.avatarImg)
         }))
-      : [
-          { id: 'p1', name: 'Marta', color: DEFAULT_COLORS[0], isMe: false, avatarImg: '' },
-          { id: 'p2', name: 'Tu', color: DEFAULT_COLORS[3], isMe: true, avatarImg: '' }
-        ];
+      : (Array.isArray(fallbackParticipants) && fallbackParticipants.length > 0
+          ? cloneData(fallbackParticipants)
+          : [
+              { id: 'p1', name: WA.i18n?.t?.('participants.defaultName', { n: 1 }) || 'Contact', color: DEFAULT_COLORS[0], isMe: false, avatarImg: '' },
+              { id: 'p2', name: WA.i18n?.t?.('participants.youLabel') || 'You', color: DEFAULT_COLORS[3], isMe: true, avatarImg: '' }
+            ]);
 
     const validPids = new Set(participants.map((p) => p.id));
     const fallbackPid = participants[0].id;

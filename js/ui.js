@@ -137,7 +137,7 @@
       toast.classList.add(':popover-open');
     }
 
-    const announcement = opts.actionLabel ? `${msg}. Actions available.` : msg;
+    const announcement = opts.actionLabel ? `${msg}. ${t('a11y.actionsAvailable')}` : msg;
     if (typeof document.ariaNotify === 'function') {
       document.ariaNotify(announcement);
     } else {
@@ -311,12 +311,12 @@
         : escapeHtml(initial);
 
       row.innerHTML = `
-        <input type="color" class="color-picker" value="${escapeHtml(p.color)}" aria-label="Color" />
+        <input type="color" class="color-picker" value="${escapeHtml(p.color)}" aria-label="${escapeHtml(t('a11y.color'))}" />
         <label class="part-avatar-btn" style="background-color: ${escapeHtml(p.color)};" title="${escapeHtml(t('msg.uploadImage'))}">
           ${avatarInner}
           <input type="file" accept="image/*" class="sr-only part-avatar-input" />
         </label>
-        <input type="text" class="card-input btn-flex part-name-input" value="${escapeHtml(p.name)}" aria-label="Nom" />
+        <input type="text" class="card-input btn-flex part-name-input" value="${escapeHtml(p.name)}" aria-label="${escapeHtml(t('a11y.name'))}" />
         <label class="me-toggle">
           <input type="checkbox" class="part-me-input" ${p.isMe ? 'checked' : ''} />
           <span>${escapeHtml(t('participants.me'))}</span>
@@ -448,6 +448,15 @@
     const pb = WA.playback.getPlaybackState();
     container.innerHTML = '';
 
+    if (state.messages.length === 0) {
+      const emptyEl = document.createElement('p');
+      emptyEl.className = 'messages-empty-state';
+      emptyEl.textContent = t('script.emptyHint');
+      container.appendChild(emptyEl);
+      WA.playback.updateTimeDisplays();
+      return;
+    }
+
     state.messages.forEach((m, idx) => {
       const card = document.createElement('div');
       card.className = 'msg-card';
@@ -529,7 +538,7 @@
       card.innerHTML = `
         <div class="msg-card-header">
           <div class="msg-card-left">
-            <button type="button" class="drag-handle" title="Arrossegar" aria-label="Reordenar">⋮⋮</button>
+            <button type="button" class="drag-handle" title="${escapeHtml(t('a11y.drag'))}" aria-label="${escapeHtml(t('a11y.reorder'))}">⋮⋮</button>
             <span class="msg-index">#${idx + 1}</span>
             <select class="card-select msg-type-select">
               <option value="text" ${m.type === 'text' ? 'selected' : ''}>${escapeHtml(t('msg.typeText'))}</option>
@@ -769,13 +778,14 @@
 
   function addNewMessage(type = 'text') {
     const state = WA.state.getState();
+    const { t } = WA.i18n;
     WA.state.pushHistory();
     const defaultSender = state.participants[0] ? state.participants[0].id : '';
     state.messages.push({
       id: `m_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
       type,
       senderId: type === 'system' ? '' : defaultSender,
-      text: type === 'system' ? 'Avui' : (type === 'audio' ? '' : (type === 'image' ? 'Foto!' : 'Nou missatge...')),
+      text: type === 'system' ? t('msg.defaultSystem') : (type === 'audio' ? '' : (type === 'image' ? t('msg.defaultImage') : t('msg.defaultText'))),
       pause: type === 'system' ? 0.5 : 1.0,
       typing: type === 'system' ? 0 : 1.4,
       replyToId: '',
@@ -928,6 +938,9 @@
       btn.addEventListener('click', () => {
         setLang(btn.dataset.lang);
         refreshAllUI();
+        if (!document.getElementById('script-text-container')?.classList.contains('is-hidden')) {
+          syncVisualToBulkText();
+        }
       });
     });
 
@@ -1086,7 +1099,7 @@
         const action = resetDialog.returnValue;
         resetDialog.returnValue = '';
         if (action === 'confirm') {
-          setState(createDefaultState('parents'), true);
+          setState(createDefaultState('blank'), true);
           WA.playback.resetPlayback();
           refreshAllUI();
           showToast(t('toast.resetDone'), {

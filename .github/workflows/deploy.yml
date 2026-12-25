@@ -3,6 +3,14 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+    paths:
+      - "index.html"
+      - "manifest.webmanifest"
+      - ".nojekyll"
+      - "assets/**"
+      - "css/**"
+      - "js/**"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:

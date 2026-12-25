@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ca">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xerra Studio — Simulador per a Vídeos</title>
-  <meta name="description" content="Xerra Studio: simulador interactivo y libre de chats y grupos animados para crear vídeos, Reels, TikToks y capturas PNG directamente en el navegador, sin servidor." />
+  <title>Xerra Studio — Animated Chat Video Simulator</title>
+  <meta name="description" content="Xerra Studio is a free, open-source animated chat and group simulator for creating videos, Reels, TikToks, and PNG screenshots directly in your browser with no backend." />
   <meta name="theme-color" content="#075e54" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta property="og:title" content="Xerra Studio" />
-  <meta property="og:description" content="Crea guiones animados de chats y grupos listos para grabar en 9:16, Chroma Key o modo oscuro. Software libre directamente en tu navegador." />
+  <meta property="og:description" content="Create animated chat and group scripts ready to record in 9:16, Chroma Key, or dark mode. Free open-source web app." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://marstwan.github.io/Xerra-Studio/" />
   <meta property="og:image" content="https://marstwan.github.io/Xerra-Studio/assets/og-preview.png" />
@@ -25,12 +25,12 @@
 <body class="studio-body" data-mobile-view="editor">
 
   <!-- Toast region (popover="manual" toasts appended here) -->
-  <div id="toast-region" class="toast-region" role="region" aria-label="Notificacions"></div>
-  <p class="sr-only">Anuncis de l'aplicació</p>
+  <div id="toast-region" class="toast-region" role="region" data-i18n-aria="a11y.notifications" aria-label="Notificacions"></div>
+  <p class="sr-only" data-i18n="a11y.announcements">Anuncis de l'aplicació</p>
   <div id="aria-live-fallback" class="sr-only" aria-live="polite"></div>
 
   <!-- Mobile view switcher (< 1024px) -->
-  <nav id="mobile-view-bar" class="mobile-view-bar" aria-label="Canviar vista">
+  <nav id="mobile-view-bar" class="mobile-view-bar" data-i18n-aria="a11y.switchView" aria-label="Canviar vista">
     <button type="button" id="mobile-btn-editor" class="mobile-view-btn is-active" data-i18n="mobile.editor">Editor</button>
     <button type="button" id="mobile-btn-preview" class="mobile-view-btn" data-i18n="mobile.preview">Vista prèvia</button>
   </nav>
@@ -89,7 +89,7 @@
 
       <div class="header-actions">
         <!-- Language selector -->
-        <div class="lang-switch" role="group" aria-label="Idioma">
+        <div class="lang-switch" role="group" data-i18n-aria="a11y.language" aria-label="Idioma">
           <button type="button" class="lang-btn" data-lang="ca">CA</button>
           <button type="button" class="lang-btn" data-lang="es">ES</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -110,7 +110,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           <span data-i18n="toolbar.templates">Plantilles</span>
         </button>
-        <button type="button" id="btn-open-help" class="btn btn-secondary btn-xs" command="show-modal" commandfor="dialog-help" title="Ajuda i dreceres">
+        <button type="button" id="btn-open-help" class="btn btn-secondary btn-xs" command="show-modal" commandfor="dialog-help" data-i18n-title="toolbar.helpTitle" title="Ajuda i dreceres">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9.5 9.5a2.5 2.5 0 014.8.8c0 1.6-2.3 2-2.3 3.4M12 17h.01"/></svg>
           <span data-i18n="toolbar.help">Ajuda</span>
         </button>
@@ -168,11 +168,11 @@
         <div id="script-text-container" class="script-text-container is-hidden">
           <div class="syntax-card">
             <p class="syntax-title" data-i18n="script.syntaxTitle">Format ràpid (una línia = un missatge):</p>
-            <p><code>Marta: Hola! *negreta* _cursiva_ | 1.5s</code></p>
-            <p><code>Carles [respon a Marta]: Genial! [reacció 😂❤️] | 1s</code></p>
-            <p><code>Javi: [àudio 12s] | 1.5s</code></p>
-            <p><code>Laura: [imatge] Mira això! | 1.2s</code></p>
-            <p><code>[sistema] Avui | 0.4s</code></p>
+            <p><code data-i18n="script.syntaxEx1">Marta: Hola! *negreta* _cursiva_ | 1.5s</code></p>
+            <p><code data-i18n="script.syntaxEx2">Carles [respon a Marta]: Genial! [reacció 😂❤️] | 1s</code></p>
+            <p><code data-i18n="script.syntaxEx3">Javi: [àudio 12s] | 1.5s</code></p>
+            <p><code data-i18n="script.syntaxEx4">Laura: [imatge] Mira això! | 1.2s</code></p>
+            <p><code data-i18n="script.syntaxEx5">[sistema] Avui | 0.4s</code></p>
           </div>
           <label for="bulk-script-textarea" class="sr-only" data-i18n="script.textMode">Guió Ràpid</label>
           <textarea id="bulk-script-textarea" rows="16" class="bulk-textarea" data-i18n-placeholder="script.bulkPlaceholder" placeholder="Enganxa aquí el teu guió..."></textarea>
@@ -214,16 +214,16 @@
               <label class="field-label" for="setting-group-avatar" data-i18n="settings.avatarEmoji">Avatar (Emoji o text)</label>
               <div class="avatar-input-row">
                 <input type="text" id="setting-group-avatar" class="field-input" />
-                <label class="btn btn-secondary btn-xs file-label" title="Pujar foto d'avatar">
+                <label class="btn btn-secondary btn-xs file-label" data-i18n-title="settings.uploadAvatarTitle" title="Pujar foto d'avatar">
                   <span data-i18n="settings.photo">Foto</span>
                   <input type="file" id="setting-group-avatar-file" accept="image/*" class="sr-only" />
                 </label>
-                <button type="button" id="btn-clear-group-avatar" class="btn btn-secondary btn-xs is-hidden" title="Treure foto">✕</button>
+                <button type="button" id="btn-clear-group-avatar" class="btn btn-secondary btn-xs is-hidden" data-i18n-title="settings.removeAvatarTitle" data-i18n-aria="settings.removeAvatarTitle" title="Treure foto" aria-label="Treure foto">✕</button>
               </div>
             </div>
             <div class="field-group" id="direct-status-group">
               <label class="field-label" for="setting-direct-status" data-i18n="settings.directStatus">Estat (xat 1-a-1)</label>
-              <input type="text" id="setting-direct-status" class="field-input" placeholder="en línia" />
+              <input type="text" id="setting-direct-status" class="field-input" data-i18n-placeholder="phone.onlineDefault" placeholder="en línia" />
             </div>
           </div>
 
@@ -414,11 +414,11 @@
       <header class="wa-header">
         <svg class="wa-back-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
 
-        <div id="wa-group-avatar" class="wa-group-avatar">🎒</div>
+        <div id="wa-group-avatar" class="wa-group-avatar">💬</div>
 
         <div class="wa-header-info">
-          <h2 id="wa-group-name" class="wa-group-name">Mares i Pares 3r B 🎒</h2>
-          <p id="wa-group-subtitle" class="wa-group-subtitle">Marta, Carles, Laura, Javi, Elena, Sofia, Raül, Tu</p>
+          <h2 id="wa-group-name" class="wa-group-name">Xerra Studio</h2>
+          <p id="wa-group-subtitle" class="wa-group-subtitle"></p>
         </div>
 
         <div class="wa-header-actions" aria-hidden="true">
@@ -452,7 +452,7 @@
   <dialog id="dialog-templates" class="studio-dialog" aria-labelledby="dialog-templates-title" closedby="any">
     <div class="dialog-header">
       <h1 id="dialog-templates-title" class="dialog-title" data-i18n="templates.title">Plantilles d'inici</h1>
-      <button type="button" class="btn btn-icon-sm" command="close" commandfor="dialog-templates" aria-label="Tancar">✕</button>
+      <button type="button" class="btn btn-icon-sm" command="close" commandfor="dialog-templates" data-i18n-aria="common.close" aria-label="Tancar">✕</button>
     </div>
     <p class="dialog-desc" data-i18n="templates.desc">Tria un guió preconfigurat per començar ràpidament. Pots editar-lo completament després.</p>
     <div id="templates-grid" class="templates-grid"></div>
@@ -465,13 +465,13 @@
   <dialog id="dialog-help" class="studio-dialog" aria-labelledby="dialog-help-title" closedby="any">
     <div class="dialog-header">
       <h1 id="dialog-help-title" class="dialog-title" data-i18n="help.title">Dreceres i Format</h1>
-      <button type="button" class="btn btn-icon-sm" command="close" commandfor="dialog-help" aria-label="Tancar">✕</button>
+      <button type="button" class="btn btn-icon-sm" command="close" commandfor="dialog-help" data-i18n-aria="common.close" aria-label="Tancar">✕</button>
     </div>
     <div class="help-sections">
       <div>
         <h2 class="help-subtitle" data-i18n="help.shortcuts">Dreceres de teclat</h2>
         <ul class="shortcut-list">
-          <li><kbd>Espai</kbd> <span data-i18n="help.scSpace">Reproduir / Pausar</span></li>
+          <li><kbd data-i18n="help.keySpace">Espai</kbd> <span data-i18n="help.scSpace">Reproduir / Pausar</span></li>
           <li><kbd>R</kbd> <span data-i18n="help.scR">Reiniciar reproducció</span></li>
           <li><kbd>→</kbd> / <kbd>←</kbd> <span data-i18n="help.scArrows">Missatge següent / anterior</span></li>
           <li><kbd>F</kbd> <span data-i18n="help.scF">Entrar / Sortir Mode Enregistrament</span></li>
@@ -482,10 +482,10 @@
       <div>
         <h2 class="help-subtitle" data-i18n="help.formatting">Format de text</h2>
         <ul class="shortcut-list">
-          <li><code>*negreta*</code> → <strong>negreta</strong></li>
-          <li><code>_cursiva_</code> → <em>cursiva</em></li>
-          <li><code>~ratllat~</code> → <del>ratllat</del></li>
-          <li><code>`monoespai`</code> → <code>monoespai</code></li>
+          <li><code data-i18n="help.fmtBoldCode">*negreta*</code> → <strong data-i18n="help.fmtBold">negreta</strong></li>
+          <li><code data-i18n="help.fmtItalicCode">_cursiva_</code> → <em data-i18n="help.fmtItalic">cursiva</em></li>
+          <li><code data-i18n="help.fmtStrikeCode">~ratllat~</code> → <del data-i18n="help.fmtStrike">ratllat</del></li>
+          <li><code data-i18n="help.fmtMonoCode">`monoespai`</code> → <code data-i18n="help.fmtMono">monoespai</code></li>
         </ul>
       </div>
     </div>
@@ -500,7 +500,7 @@
     <div class="dialog-header">
       <h1 id="dialog-reset-title" class="dialog-title" data-i18n="reset.title">Reiniciar el projecte?</h1>
     </div>
-    <p class="dialog-desc" data-i18n="reset.desc">Es perdran els canvis actuals no exportats i es carregarà la plantilla inicial. Aquesta acció es pot desfer amb Ctrl/Cmd+Z fins que recarreguis la pàgina.</p>
+    <p class="dialog-desc" data-i18n="reset.desc">Es perdran els canvis actuals no exportats i es carregarà un projecte en blanc. Pots desfer-ho amb Ctrl/Cmd+Z fins que recarreguis la pàgina.</p>
     <form method="dialog" class="dialog-actions">
       <button value="cancel" class="btn btn-secondary" autofocus data-i18n="common.cancel">Cancel·lar</button>
       <button value="confirm" class="btn btn-danger" data-i18n="reset.confirm">Sí, reiniciar</button>

@@ -113,7 +113,7 @@
     }
 
     const sender = getParticipant(msg.senderId, state) || {
-      name: 'Participant',
+      name: t('participants.defaultName', { n: 1 }),
       color: '#059669',
       isMe: false,
       avatarImg: ''
@@ -134,11 +134,11 @@
         const targetSender = getParticipant(target.senderId, state);
         const targetName = targetSender
           ? (targetSender.isMe ? t('participants.youLabel') : targetSender.name)
-          : 'Missatge';
+          : t('msg.fallbackMessage');
         const targetColor = targetSender ? targetSender.color : '#00a884';
         const targetPreview = target.type === 'audio'
           ? `🎤 ${formatDuration(parseAudioDurationToSec(target.audioDurationSec))}`
-          : (target.type === 'image' ? `📷 ${target.text || 'Foto'}` : target.text);
+          : (target.type === 'image' ? `📷 ${target.text || t('msg.fallbackPhoto')}` : target.text);
         replyHtml = `
           <div class="wa-reply-quote" style="border-left-color: ${escapeHtml(targetColor)};">
             <div class="wa-reply-author" style="color: ${escapeHtml(targetColor)};">${escapeHtml(targetName)}</div>
@@ -163,7 +163,7 @@
 
       contentHtml = `
         <div class="wa-audio-box" data-audio-uid="${escapeHtml(audioUid)}" data-duration-sec="${durSec}">
-          <button type="button" class="wa-audio-play-btn" data-audio-toggle="${escapeHtml(audioUid)}" aria-label="Reproduir àudio">
+          <button type="button" class="wa-audio-play-btn" data-audio-toggle="${escapeHtml(audioUid)}" aria-label="${escapeHtml(t('a11y.playAudio'))}">
             <svg class="audio-icon-play" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             <svg class="audio-icon-pause is-hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
           </button>
@@ -190,7 +190,7 @@
     } else if (msg.type === 'image') {
       const imgBlock = msg.imageData
         ? `<div class="wa-image-wrap"><img src="${escapeHtml(msg.imageData)}" alt="" /></div>`
-        : `<div class="wa-image-wrap"><div class="wa-image-placeholder"><span>📷</span><span>${escapeHtml(msg.text || 'Imatge')}</span></div></div>`;
+        : `<div class="wa-image-wrap"><div class="wa-image-placeholder"><span>📷</span><span>${escapeHtml(msg.text || t('msg.fallbackImage'))}</span></div></div>`;
       const captionBlock = msg.text && msg.imageData
         ? `<div class="wa-msg-text">${formatChatMarkdown(msg.text)}</div>`
         : '';
@@ -243,6 +243,7 @@
 
   function createTypingBubbleElement(sender) {
     const { escapeHtml } = WA.state;
+    const { t } = WA.i18n;
     const wrapper = document.createElement('div');
     wrapper.id = 'wa-live-typing-bubble';
     wrapper.className = 'wa-msg-row is-in has-top-gap wa-msg-animate';
@@ -254,7 +255,7 @@
     wrapper.innerHTML = `
       <div class="wa-bubble is-in is-first-in">
         ${senderHtml}
-        <div class="wa-typing-bubble" aria-label="Escrivint">
+        <div class="wa-typing-bubble" aria-label="${escapeHtml(t('a11y.typing'))}">
           <span class="wa-typing-dot"></span>
           <span class="wa-typing-dot"></span>
           <span class="wa-typing-dot"></span>

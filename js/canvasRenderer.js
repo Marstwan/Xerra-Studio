@@ -621,7 +621,7 @@
       }
 
       const sender = getParticipant(m.senderId, state) || {
-        name: 'Participant',
+        name: t('participants.defaultName', { n: 1 }),
         color: '#059669',
         isMe: false,
         avatarImg: ''
@@ -638,11 +638,11 @@
         if (target) {
           const ts = getParticipant(target.senderId, state);
           replyObj = {
-            name: ts ? (ts.isMe ? t('participants.youLabel') : ts.name) : 'Missatge',
+            name: ts ? (ts.isMe ? t('participants.youLabel') : ts.name) : t('msg.fallbackMessage'),
             color: ts ? ts.color : '#00a884',
             preview: target.type === 'audio'
               ? `🎤 ${formatDuration(parseAudioDurationToSec(target.audioDurationSec))}`
-              : (target.type === 'image' ? `📷 ${target.text || 'Foto'}` : target.text)
+              : (target.type === 'image' ? `📷 ${target.text || t('msg.fallbackPhoto')}` : target.text)
           };
           h += 42;
         }
@@ -936,7 +936,7 @@
           ctx.fillStyle = palette.meta;
           ctx.font = `600 13px ${FONT_STACK}`;
           ctx.textAlign = 'center';
-          ctx.fillText(`📷 ${truncateToWidth(ctx, item.m.text || 'Imatge', iw - 24)}`, bx + item.boxW / 2, cy + item.imgH / 2 + 4);
+          ctx.fillText(`📷 ${truncateToWidth(ctx, item.m.text || t('msg.fallbackImage'), iw - 24)}`, bx + item.boxW / 2, cy + item.imgH / 2 + 4);
           ctx.textAlign = 'left';
         }
         ctx.restore();

@@ -492,6 +492,17 @@ html, body {
   gap: 0.65rem;
 }
 
+.messages-empty-state {
+  margin: 0.5rem 0 0;
+  padding: 1.5rem 1rem;
+  border: 1px dashed rgba(148, 163, 184, 0.28);
+  border-radius: 0.75rem;
+  color: var(--studio-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
 /* ==================== MESSAGE CARDS ==================== */
 .msg-card {
   background: rgba(30, 41, 59, 0.55);

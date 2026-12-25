@@ -22,8 +22,8 @@
 
     <text x="0" y="148" fill="#ffffff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">Xerra Studio</text>
     <text x="0" y="198" fill="#94a3b8" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="25" font-weight="500">
-      <tspan x="0" dy="0">Simulador lliure de xats i grups animats</tspan>
-      <tspan x="0" dy="34">per a Reels, TikTok i vídeos</tspan>
+      <tspan x="0" dy="0">Free animated chat &amp; group simulator</tspan>
+      <tspan x="0" dy="34">for Reels, TikTok &amp; videos</tspan>
     </text>
 
     <g transform="translate(0, 276)">
@@ -31,7 +31,7 @@
       <text x="112" y="28" text-anchor="middle" fill="#6ee7b7" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">9:16 &amp; Chroma Key</text>
 
       <rect x="240" width="232" height="44" rx="22" fill="#1e293b" stroke="#334155"/>
-      <text x="356" y="28" text-anchor="middle" fill="#e2e8f0" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Notes de veu &amp; PNG</text>
+      <text x="356" y="28" text-anchor="middle" fill="#e2e8f0" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Voice notes &amp; PNG</text>
 
       <rect x="488" width="156" height="44" rx="22" fill="#1e293b" stroke="#334155"/>
       <text x="566" y="28" text-anchor="middle" fill="#e2e8f0" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">CA / ES / EN</text>

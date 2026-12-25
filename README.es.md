@@ -9,8 +9,11 @@ Simulador interactivo y libre de chats y grupos animados pensado para crear víd
 
 **Demo en vivo:** [https://marstwan.github.io/Xerra-Studio/](https://marstwan.github.io/Xerra-Studio/)
 
+![Xerra Studio](./assets/og-preview.png)
+
 ## Características principales
 
+- **Inicio en blanco y plantillas**: Arranca por defecto con un proyecto en blanco o elige una plantilla de inicio (Proyecto en blanco, Madres y Padres 3º B, Cena del Viernes y Chat 1-a-1).
 - **Editor Visual y Guion Rápido (Texto)**: Crea mensajes de texto, notas de voz animadas, imágenes adjuntas, avisos de sistema, citas/respuestas y reacciones con emojis.
 - **Formato de texto enriquecido**: Soporta `*negrita*`, `_cursiva_`, `~tachado~` y `` `monoespacio` ``.
 - **Reproducción realista**: Indicadores de *"escribiendo..."* y *"grabando audio..."*, burbuja animada de escritura en el chat, velocidad ajustable (`0.5x` a `2x`), barra de progreso interactiva y avance/retroceso paso a paso.
@@ -19,7 +22,7 @@ Simulador interactivo y libre de chats y grupos animados pensado para crear víd
   - Tema **Claro** u **Oscuro**, estilo **Android** o **iPhone (iOS)**, fondo de chat (`Patrón clásico`, `Puntos sutiles`, `Liso`), batería y hora inicial.
   - Avatares por emoji o foto personalizada por participante y grupo.
   - Formato **Vertical 9:16** (Reels/TikTok) o **Ancho**, con o sin marco del teléfono.
-- **Modo Grabación**: Oculta el editor y muestra fondos neutros o **Chroma Key** (verde `#00b140` / azul `#0047bb`), toggle de marco, cuenta atrás `3-2-1` opcional y espera automática de 2 segundos al pulsar **Reproducir** para que el HUD desaparezca por completo antes de empezar los mensajes.
+- **Modo Grabación**: Oculta el editor y muestra fondos neutros o **Chroma Key** (verde `#00b140` / azul `#0047bb`), toggle de marco, cuenta atrás `3-2-1` opcional o espera automática de 2 segundos cuando está desactivada para que el HUD desaparezca por completo antes de empezar los mensajes.
 - **Exportación y persistencia**:
   - Guardado automático en `localStorage`.
   - **Deshacer / Rehacer** (`Ctrl/Cmd + Z` y `+ Shift`).
@@ -41,72 +44,27 @@ Simulador interactivo y libre de chats y grupos animados pensado para crear víd
 
 ## Sintaxis del Guion Rápido
 
-Una línea equivale a un mensaje (para reacciones, usa `[reacció 👍]` o `[react 👍]`):
+Una línea equivale a un mensaje:
 
 ```text
 [sistema] Hoy | 0.4s
-Marta: Hola! *Mañana* quedamos? [reacció 👍] | 0.8s
-Carles [responde a Marta]: Sí, perfecto! | 1.0s
+Marta: ¡Hola! *Mañana* ¿quedamos? [reacción 👍] | 0.8s
+Carles [responde a Marta]: ¡Sí, perfecto! | 1.0s
 Javi: [audio 12s] | 1.2s
 Laura: [imagen] Mira la foto | 1.0s
 ```
-
-## Estructura del proyecto
-
-```text
-.
-├── index.html
-├── manifest.webmanifest
-├── LICENSE
-├── README.md
-├── README.ca.md
-├── README.es.md
-├── .nojekyll
-├── .gitignore
-├── .github/workflows/deploy.yml
-├── assets/
-│   ├── favicon.svg
-│   ├── og-preview.png
-│   └── og-preview.svg
-├── css/
-│   └── styles.css
-└── js/
-    ├── audio.js
-    ├── canvasRenderer.js
-    ├── chatRenderer.js
-    ├── export.js
-    ├── i18n.js
-    ├── main.js
-    ├── playback.js
-    ├── scriptParser.js
-    ├── state.js
-    ├── templates.js
-    └── ui.js
-```
-
-## Vista previa en local
-
-Puedes abrir [index.html](./index.html) **directamente con doble clic** en Brave, Chrome, Safari o Firefox (`file://`), ya que todos los scripts están organizados sin módulos ES que bloqueen la carga local.
-
-Opcionalmente, si prefieres probarlo con un servidor HTTP local (útil para probar el manifiesto PWA o rutas limpias):
-
-```bash
-python3 -m http.server 8080
-```
-
-Luego abre `http://localhost:8080` en tu navegador.
 
 ## Privacidad y funcionamiento 100% local
 
 - Xerra Studio **no tiene backend, base de datos, analítica ni rastreadores**.
 - Todo tu trabajo (guiones, imágenes cargadas, idioma y ajustes) se procesa y almacena únicamente en tu navegador (`localStorage`).
 - Al compartir un enlace (`#z...`), el guion se comprime en el fragmento de la URL (que no se envía al servidor en las peticiones HTTP) y las imágenes locales se omiten para mantener un tamaño manejable.
-- La única petición externa opcional es la tipografía **Inter** desde Google Fonts (`referrerpolicy="no-referrer"`). Si no hay conexión o la bloqueas, la aplicación sigue funcionando al 100% con las fuentes del sistema.
+- La única petición externa es la tipografía **Inter** cargada desde Google Fonts (`referrerpolicy="no-referrer"`). Si no hay conexión o la bloqueas, la aplicación usa automáticamente las fuentes del sistema y sigue funcionando al 100%.
 
 ## Licencia y atribuciones de terceros
 
 - **Código de Xerra Studio**: Software libre bajo licencia [MIT](./LICENSE) © 2026 Daniel Marcos.
-- **Tipografía opcional**: [Inter](https://github.com/rsms/inter) (cargada opcionalmente desde Google Fonts), licenciada bajo **SIL Open Font License 1.1**.
+- **Tipografía**: [Inter](https://github.com/rsms/inter) (cargada desde Google Fonts con *fallback* automático a fuentes del sistema), licenciada bajo **SIL Open Font License 1.1**.
 - **Iconos de interfaz**: Iconos SVG estándar de línea y relleno inspirados en convenciones abiertas como [Heroicons](https://heroicons.com/) (MIT) y [Material Icons](https://fonts.google.com/icons) (Apache-2.0).
 
 ## Aviso legal / Disclaimer
